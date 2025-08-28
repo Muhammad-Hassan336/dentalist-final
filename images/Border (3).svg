@@ -1,0 +1,15 @@
+<svg width="61" height="62" viewBox="0 0 61 62" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect x="11.5" y="12.15" width="38" height="38" rx="19" stroke="#263030" stroke-width="3"/>
+<rect x="7" y="7.65002" width="47" height="47" rx="23.5" fill="white" fill-opacity="0.6"/>
+<rect y="0.650024" width="61" height="61" rx="30.5" fill="white" fill-opacity="0.6"/>
+<mask id="path-4-inside-1_769_617" fill="white">
+<path d="M27 23.65H39V39.65H27V23.65Z"/>
+</mask>
+<g clip-path="url(#paint0_diamond_769_617_clip_path)" data-figma-skip-parse="true" mask="url(#path-4-inside-1_769_617)"><g transform="matrix(0.012 0 0 0.008 27 31.65)"><rect x="0" y="0" width="1083.33" height="1125" fill="url(#paint0_diamond_769_617)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1083.33" height="1125" transform="scale(1 -1)" fill="url(#paint0_diamond_769_617)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1083.33" height="1125" transform="scale(-1 1)" fill="url(#paint0_diamond_769_617)" opacity="1" shape-rendering="crispEdges"/><rect x="0" y="0" width="1083.33" height="1125" transform="scale(-1)" fill="url(#paint0_diamond_769_617)" opacity="1" shape-rendering="crispEdges"/></g></g><path d="M27 23.65V15.65H15V23.65H27ZM27 39.65H15V47.65H27V39.65ZM27 23.65V31.65H39V23.65V15.65H27V23.65ZM39 39.65V31.65H27V39.65V47.65H39V39.65ZM27 39.65H39V23.65H27H15V39.65H27Z" data-figma-gradient-fill="{&#34;type&#34;:&#34;GRADIENT_DIAMOND&#34;,&#34;stops&#34;:[{&#34;color&#34;:{&#34;r&#34;:0.16862745583057404,&#34;g&#34;:0.15686275064945221,&#34;b&#34;:0.17647059261798859,&#34;a&#34;:1.0},&#34;position&#34;:0.99999988079071045},{&#34;color&#34;:{&#34;r&#34;:0.0,&#34;g&#34;:0.0,&#34;b&#34;:0.0,&#34;a&#34;:0.0},&#34;position&#34;:1.0}],&#34;stopsVar&#34;:[{&#34;color&#34;:{&#34;r&#34;:0.16862745583057404,&#34;g&#34;:0.15686275064945221,&#34;b&#34;:0.17647059261798859,&#34;a&#34;:1.0},&#34;position&#34;:0.99999988079071045},{&#34;color&#34;:{&#34;r&#34;:0.0,&#34;g&#34;:0.0,&#34;b&#34;:0.0,&#34;a&#34;:0.0},&#34;position&#34;:1.0}],&#34;transform&#34;:{&#34;m00&#34;:24.0,&#34;m01&#34;:0.0,&#34;m02&#34;:15.0,&#34;m10&#34;:0.0,&#34;m11&#34;:16.0,&#34;m12&#34;:23.65002441406250},&#34;opacity&#34;:1.0,&#34;blendMode&#34;:&#34;NORMAL&#34;,&#34;visible&#34;:true}" mask="url(#path-4-inside-1_769_617)"/>
+<defs>
+<clipPath id="paint0_diamond_769_617_clip_path"><path d="M27 23.65V15.65H15V23.65H27ZM27 39.65H15V47.65H27V39.65ZM27 23.65V31.65H39V23.65V15.65H27V23.65ZM39 39.65V31.65H27V39.65V47.65H39V39.65ZM27 39.65H39V23.65H27H15V39.65H27Z" mask="url(#path-4-inside-1_769_617)"/></clipPath><linearGradient id="paint0_diamond_769_617" x1="0" y1="0" x2="500" y2="500" gradientUnits="userSpaceOnUse">
+<stop offset="1" stop-color="#2B282D"/>
+<stop offset="1" stop-opacity="0"/>
+</linearGradient>
+</defs>
+</svg>

@@ -1,0 +1,3326 @@
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Bold.woff2") format("woff2"),
+    url("fonts/Poppins-Bold.woff") format("woff");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-Medium.woff2") format("woff2"),
+    url("fonts/Poppins-Medium.woff") format("woff");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Poppins";
+  src: url("fonts/Poppins-SemiBold.woff2") format("woff2"),
+    url("fonts/Poppins-SemiBold.woff") format("woff");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Flawsome Regular";
+  src: url("fonts/FlawsomeRegular-Regular.woff2") format("woff2"),
+    url("fonts/FlawsomeItalic-Regular.woff") format("woff");
+  font-weight: 400;
+}
+
+@font-face {
+  font-family: "Flawsome Italic";
+  src: url("fonts/FlawsomeItalic-Regular.woff2") format("woff2"),
+    url("fonts/FlawsomeItalic-Regular.woff") format("woff");
+  font-weight: 400;
+}
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/*  */
+.sticky-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background-color: #9e4d21;
+  padding: 0px 120px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  transition: opacity 0.3s ease-out, visibility 0.3s ease-out,
+    transform 0.3s ease-out;
+  padding: 10px 100px;
+}
+.sticky-header .logo {
+  font-family: "Playfair Display", sans-serif;
+  font-size: 2.2rem;
+  color: #fff;
+  text-decoration: none;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+.sticky-header .main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  /* gap: 40px;  */
+}
+.sticky-header .main-nav ul li {
+  position: relative;
+  display: flex;
+  gap: 5px;
+  padding: 0 30px;
+}
+.sticky-header .line {
+  width: 2px;
+  background: #ffffff;
+  height: 16px;
+  margin: auto;
+}
+.sticky-header .main-nav ul li a {
+  color: #ffffff;
+  text-decoration: none;
+  font-family: Poppins;
+  font-weight: 400;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0%;
+  transition: color 0.3s ease;
+  white-space: nowrap;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+}
+.sticky-header .main-nav ul li a:hover {
+  color: #fff;
+}
+.main-nav .dropdown-toggle::after {
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  font-size: 0.8em;
+  margin-left: 0.5rem;
+}
+.sticky-header .main-nav ul li .dropdown {
+  display: none; /* By default hidden */
+  position: absolute;
+  background-color: #9e4d21;
+  border: 1px solid #ffffff;
+  min-width: 200px;
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+  top: 100%;
+  left: 0;
+  z-index: 1001;
+}
+.sticky-header .main-nav ul li:hover .dropdown {
+  display: block; /* Only show on hover */
+}
+.sticky-header .dropdown li {
+  margin: 0;
+}
+.sticky-header .dropdown a:hover {
+  color: #fff;
+  background-color: #9e4d21;
+}
+@media (min-width: 769px) {
+  .sticky-header {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+  }
+  .sticky-header .main-nav {
+    display: block;
+  }
+  body {
+    padding-top: 60px;
+  }
+}
+@media (max-width: 768px) {
+  .sticky-header {
+    padding: 15px 20px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-100%);
+  }
+  .sticky-header.scrolled {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    background: #9e4d21;
+  }
+  .sticky-header .logo1 {
+    font-size: 1.8rem;
+    padding-top: 11px;
+    display: none;
+  }
+  .sticky-header .main-nav ul li {
+    gap: 7px;
+    padding: 0 10px;
+  }
+  .sticky-header .main-nav ul {
+    list-style: none;
+    margin: 0;
+    /* padding: 20px 0px; */
+    display: flex;
+    /* gap: 30px; */
+  }
+  .sticky-header .main-nav ul li a {
+    font-size: 12px;
+    gap: 0;
+    padding: 0;
+  }
+  .sticky-header .main-nav {
+    /* display: none;  */
+  }
+  body {
+    padding-top: 0;
+  }
+  .sticky-header {
+    justify-content: end;
+    z-index: 2;
+  }
+}
+
+
+/* hero-section-dentalist */
+.hero-section-dentalist {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  /* margin-top: -38px; */
+  color: white;
+  z-index: 0;
+}
+.hero-section-dentalist .hero-video-bg {
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 0;
+}
+.hero-section-dentalist::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 67.8%, #000000 97.22%);
+  background-color: rgba(0, 0, 0, 0);
+  z-index: 1;
+}
+.hero-section-dentalist .overlay-hero {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+
+}
+.hero-section-dentalist .sub-title {
+    font-family: "Flawsome Regular",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 85px;
+    /* leading-trim: NONE; */
+    line-height: 80px;
+    letter-spacing: 0%;
+    color: #FFFFEF;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: capitalize;
+}
+.hero-section-dentalist .span-h{
+  font-family: "Flawsome Italic",sans-serif;
+}
+.hero-section-dentalist .button-position-text {
+  position: relative;
+  z-index: 3;
+  text-align: center;
+}
+.hero-section-dentalist {
+  position: relative;
+}
+.hero-section-dentalist .page-width {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 !important;
+}
+.hero-section-dentalist .main-wrapper-hero-section {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 0px 120px 0;
+}
+.hero-section-dentalist .main-overlay-button-pos {
+  margin-bottom: 50px;
+}
+.hero-section-dentalist .main-wrapaer-for-dis {
+  width: 100%;
+  height: 88vh;
+  display: flex;
+  flex-direction: column;
+  gap: 94px;
+  padding: 0 80px;
+  justify-content: center;
+  align-items: center;
+  margin: 100px auto 0;
+}
+.hero-section-dentalist .main-wrapaer-for-dis::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.2);
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-section-dentalist .main-wrapper-hero-section video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+  object-fit: cover;
+  z-index: -1;
+}
+.hero-section-dentalist .overlay-hero {
+  width: 100%;
+  padding-bottom: 80px;
+}
+.hero-section-dentalist .sub-title p {
+  margin: 0 auto;
+  font-family: "Flawsome Regular", sans-serif;
+  font-weight: 400;
+  font-size: 85px;
+  line-height: 80px;
+  letter-spacing: 0%;
+  text-align: center;
+  vertical-align: middle;
+  color: #ffffff;
+}
+.hero-section-dentalist .subtitle-italic {
+  font-family: "Flawsome Italic", sans-serif;
+}
+.hero-section-dentalist .description {
+    font-family: "Poppins",sans-serif;
+    font-weight: 500;
+    font-style: Medium;
+    font-size: 13px;
+    /* leading-trim: NONE; */
+    padding-top: 20px;
+    line-height: 24px;
+    letter-spacing: 2.5px;
+    text-align: center;
+    max-width: 773px;
+    margin: 0 auto;
+    color: #FFFFFF;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+.hero-section-dentalist .description p {
+  margin: 0 auto;
+  padding: 30px 0;
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 24px;
+  letter-spacing: 2.5px;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #ffffff;
+  max-width: 424px;
+}
+.hero-section-dentalist .buttons {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+}
+.hero-section-dentalist .buttons a {
+  text-decoration: none;
+  width: 150px;
+  height: 45px;
+  border: none;
+  cursor: pointer;
+  font-size: 1rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.hero-section-dentalist .button-position-text {
+  width: 100%;
+}
+.hero-section-dentalist .btn-book-now {
+  height: 42px;
+  width: 168px;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+  border: 1.5px solid var(--Colors-Neutral-1000, #ffffff);
+  border-radius: 4px;
+  margin: 0 auto;
+}
+.hero-section-dentalist .google-svg-text {
+  display: flex;
+  gap: 9px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center !important;
+  margin: 30px 0 0px;
+}
+.hero-section-dentalist .google-text-reviews {
+  margin: 0;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 5.5px;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.hero-section-dentalist .play-button {
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+@media (max-width: 768px) {
+  .hero-section-dentalist {
+    /* margin-top: 64px; */
+    height: 600px !important;
+    margin-top: 0;
+  }
+  .hero-section-dentalist::before {
+    background-color: rgba(0, 0, 0, 0);
+  }
+  .hero-section-dentalist .main-wrapper-hero-section {
+    /* justify-content: flex-end !important; */
+    padding: 0px 0 0;
+    height: 600px;
+    z-index: unset;
+  }
+  .hero-section-dentalist .hero-video-bg {
+    width: 100%;
+    height: 600px;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+  }
+
+  .hero-section-dentalist .button-position-text {
+    margin-top: 0 !important;
+    margin-bottom: 30px;
+  }
+  .hero-section-dentalist .google-svg-text {
+    gap: 9px;
+    padding: 20px 0 0;
+    margin: 0 auto;
+  }
+  .hero-section-dentalist .main-overlay-button-pos {
+    margin-bottom: 0;
+    position: relative;
+    z-index: 1;
+  }
+  .hero-section-dentalist .google-text-reviews {
+    font-weight: 400;
+    font-size: 12px;
+    line-height: 14.4px;
+    letter-spacing: 3px;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .hero-section-dentalist .svg-goggle-in-hero {
+    width: 91px;
+    height: auto;
+  }
+  .hero-section-dentalist.play-buttons {
+    display: none;
+  }
+  .hero-section-dentalist .main-wrapper-hero-section video {
+    height: 550px;
+    justify-content: flex-end !important;
+  }
+  .hero-section-westmount-two .main-wrapper-hero-section {
+    height: 550px;
+  }
+  .hero-section-dentalist .main-wrapaer-for-dis {
+    height: 580px;
+  }
+  .hero-section-westmount-two .hero-video-bg {
+    height: 580px;
+  }
+  .hero-section-dentalist .sub-title p {
+    font-size: 42px;
+    line-height: 42px;
+    letter-spacing: 0%;
+    text-align: center;
+    vertical-align: middle;
+  }
+  .hero-section-dentalist .overlay-hero {
+    padding: 0 20px 40px;
+  }
+  .hero-section-dentalist .sub-title {
+  font-size: 50px;
+  line-height: 42px;
+  }
+  .hero-section-dentalist .description{
+    padding-top: 16px;
+  }
+  .hero-section-dentalist .description p {
+    font-size: 13px;
+    line-height: 24px;
+    letter-spacing: 2.5px;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: uppercase;
+    padding: 20px 0;
+  }
+  .hero-section-dentalist .main-wrapaer-for-dis {
+    width: 100%;
+    padding: 0;
+    margin: 75px 0 0;
+  }
+}
+
+
+/* dentalist section procedures */
+.Procedures {
+  padding: 80px 0;
+}
+.Procedures .page-width {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px;
+}
+.Procedures {
+  background: #ffffff;
+}
+/* .Procedures .main {
+    padding: 80px 0 40px;
+} */
+.Procedures .title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  vertical-align: middle;
+  color: #9e4d21;
+  text-transform: uppercase;
+}
+.Procedures .heading {
+  font-family: "Flawsome Regular", sans-serif;
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #263030;
+  margin: 14px 0 20px;
+}
+.Procedures .h-span {
+  font-family: "Flawsome Italic", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 50px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #9e4d21;
+}
+.Procedures .card {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+.Procedures .card-one {
+  display: flex;
+  /* width: 100%; */
+}
+.Procedures .head {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  width: max-content;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #263030;
+}
+.Procedures .card-img {
+  border-top-left-radius: 4px;
+  border-bottom-left-radius: 4px;
+  width: 100%;
+  display: block;
+}
+.Procedures .img-main {
+  width: 30%;
+  /* height: 100px; */
+}
+.Procedures .img-heading {
+  display: flex;
+  justify-content: space-between;
+  gap: 50px;
+  width: 70%;
+  align-items: center;
+  padding: 32px 20px 32px 40px;
+  border-top: 1px solid var(--Colors-Secondary-500, #263030);
+  border-right: 1px solid var(--Colors-Secondary-500, #263030);
+  border-bottom: 1px solid var(--Colors-Secondary-500, #263030);
+
+  border-top-right-radius: 4px;
+  border-bottom-right-radius: 4px;
+  background: #ffffff;
+  cursor: pointer;
+}
+.Procedures .img-heading:hover {
+  background: #f5f5f7;
+}
+.Procedures .c-img {
+  width: 7px;
+  height: 14px;
+  border-radius: 4px;
+}
+
+@media (max-width: 768px) {
+  .Procedures {
+    padding: 40px 0;
+  }
+  .Procedures .page-width {
+    padding: 0 16px;
+  }
+
+  .Procedures .card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 17px;
+  }
+  .Procedures .img-main {
+    width: 35%;
+    height: 60px;
+  }
+  .Procedures .heading {
+    font-size: 36px;
+    margin: 14px 0 24px;
+  }
+
+  .Procedures .card-one {
+    width: 100%;
+    display: flex;
+  }
+
+  .Procedures .img-heading {
+    display: flex;
+    width: 65%;
+    justify-content: flex-start;
+    gap: 20px;
+    padding: 18px 10px 17px 10px;
+    border-top: 1px solid var(--Colors-Secondary-500, #263030);
+    border-right: 1px solid var(--Colors-Secondary-500, #263030);
+    border-bottom: 1px solid var(--Colors-Secondary-500, #263030);
+    border-top-right-radius: 4px;
+    border-bottom-right-radius: 4px;
+    background: #ffffff;
+  }
+
+  .Procedures .head {
+    font-size: 12px;
+    max-width: 179px;
+  }
+
+  .Procedures .card-img {
+    border-top-left-radius: 4px;
+    border-bottom-left-radius: 4px;
+    display: block;
+    width: 130px;
+    height: 61px;
+  }
+
+  .Procedures .c-img {
+    width: 7px;
+    height: 7px;
+  }
+}
+
+/* about-us-dentalist */
+.about-us-dentalist {
+  padding: 78px 0;
+  background-repeat: no-repeat;
+  width: 100%;
+  background-position: center;
+  display: block;
+  background-size: cover;
+  height: 100%;
+  background-image: url(images/About.svg);
+}
+.about-us-dentalist .page-width {
+  max-width: 1440px;
+  padding: 0 120px;
+  margin: 0 auto;
+}
+.about-us-dentalist .main-wrapper-about-us {
+  display: flex;
+  gap: 140px;
+}
+.about-us-dentalist .main-left-block {
+  width: 70%;
+}
+.about-us-dentalist .main-right-block {
+  width: 30%;
+}
+.about-us-dentalist .subtitle {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 20%;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.about-us-dentalist .title {
+  font-family: "Flawsome Regular", sans-serif;
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: var(--Colors-Neutral-1000, #ffffff);
+  padding: 15px 0 40px;
+}
+.about-us-dentalist .title-italic {
+  font-family: "Flawsome Italic", sans-serif;
+}
+.about-us-dentalist .description {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 20px;
+  line-height: 32px;
+  letter-spacing: 0px;
+  color: #ffffff;
+  vertical-align: middle;
+}
+.about-us-dentalist .main-wrapper-btn-popup {
+  display: flex;
+  gap: 50px;
+  align-items: center;
+  margin-top: 50px;
+}
+.about-us-dentalist .main-popup {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  cursor: pointer;
+}
+.about-us-dentalist .btn-read-more {
+  width: 168px;
+  height: 42px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--Colors-Neutral-1000, #ffffff);
+  border: 1.5px solid var(--Colors-Neutral-1000, #ffffff);
+  border-radius: 4px;
+}
+.about-us-dentalist .watch-our-film {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 2.5px;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+
+.about-us-dentalist .right-img-doctor {
+  width: 100%;
+  display: block;
+  height: auto;
+}
+.about-us-dentalist .swiper-slide {
+  padding-bottom: 40px !important;
+}
+.about-us-dentalist .swiper-pagination-bullets {
+  width: 18% !important;
+  right: 0 !important;
+  left: unset !important;
+}
+.about-us-dentalist .swiper-pagination-clickable .swiper-pagination-bullet {
+  background: #fff;
+  opacity: 1.2;
+}
+.about-us-dentalist .swiper-pagination-bullet-active {
+  background: #3e3e3f !important;
+}
+.about-us-dentalist .video-popup {
+  position: fixed;
+  z-index: 9999;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.about-us-dentalist .video-popup-content {
+  position: relative;
+  margin: auto;
+  padding: 20px;
+  width: 80%;
+  max-width: 1140px;
+  border-radius: 8px;
+  animation-name: animatetop;
+  animation-duration: 0.4s;
+}
+.about-us-dentalist .close-popup {
+  color: #aaa;
+  position: absolute;
+  top: 10px;
+  right: -18px;
+  font-size: 35px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 10000;
+}
+.about-us-dentalist .close-popup:hover,
+.about-us-dentalist .close-popup:focus {
+  color: #e0232a;
+  text-decoration: none;
+}
+.about-us-dentalist .video-popup-content video {
+  width: 100%;
+  display: block;
+}
+.about-us-dentalist .main-popup .svg-play {
+  position: relative;
+  animation: pulseInner 2s infinite;
+}
+.about-us-dentalist .main-popup .svg-play::after {
+  content: "";
+  position: absolute;
+  width: 120%;
+  height: 120%;
+  top: -10%;
+  left: -10%;
+  border: 2px solid #fff; /* Adjust color as per your design */
+  border-radius: 50%;
+  animation: pulseOuter 2s infinite;
+  z-index: -1;
+}
+@keyframes pulseInner {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+@keyframes pulseOuter {
+  0% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 0.2;
+  }
+  100% {
+    transform: scale(0.9);
+    opacity: 0.5;
+  }
+}
+@keyframes animatetop {
+  from {
+    top: -300px;
+    opacity: 0;
+  }
+  to {
+    top: 0;
+    opacity: 1;
+  }
+}
+@media (max-width: 768px) {
+  .about-us-dentalist {
+    padding: 40px 0;
+    background-image: url(images/About-us.svg);
+  }
+  .about-us-dentalist .page-width {
+    padding: 0 16px;
+  }
+  .about-us-dentalist .main-wrapper-about-us {
+    flex-direction: column-reverse;
+    gap: 24px;
+  }
+  .about-us-dentalist .main-left-block {
+    width: 100%;
+  }
+  .about-us-dentalist .main-right-block {
+    width: 100%;
+  }
+  .about-us-dentalist .title {
+    font-size: 40px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    padding: 15px 0;
+  }
+  .about-us-dentalist .description {
+    font-size: 14px;
+    line-height: 22px;
+    letter-spacing: 0px;
+    vertical-align: middle;
+  }
+  .about-us-dentalist .main-wrapper-btn-popup {
+    margin-top: 30px;
+    flex-direction: column;
+    align-items: unset;
+    gap: 30px;
+  }
+  .about-us-dentalist .main-popup {
+    gap: 10px;
+  }
+  .about-us-dentalist .btn-read-more {
+    width: 207px;
+  }
+  .about-us-dentalist .swiper-pagination-bullets {
+    width: 18% !important;
+  }
+  .about-us-dentalist .swiper-slide {
+    padding-bottom: 33px !important;
+  }
+}
+
+/* Dentalist section smiling */
+
+.smiling {
+  padding: 80px 0;
+}
+.smiling .main {
+  /* margin: 40px 0; */
+  background: #ffffff;
+  display: flex;
+  gap: 20px;
+}
+.smiling .left {
+  width: 31%;
+}
+.smiling .page-width {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px;
+}
+.smiling .title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 2.6px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #9e4d21;
+}
+.smiling .heading {
+  font-family: "Flawsome Regular", sans-serif;
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  padding: 14px 0;
+
+  color: #152236;
+}
+.smiling .h-span {
+  font-family: "Flawsome Italic", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 50px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #9e4d21;
+}
+.smiling .des {
+  font-family: "Poppins",sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: #263030;
+}
+.smiling .img-card {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 17px;
+}
+.smiling .img1 {
+  background-image: url(images/t-1.svg);
+  background-repeat: no-repeat;
+  padding: 23px 79px 23px 21px;
+  border-radius: 4px;
+}
+.smiling .img-head {
+  font-family: Poppins;
+  font-weight: 600;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 2.6px;
+  vertical-align: middle;
+  width: 216px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
+.smiling .btn-main {
+  display: flex;
+  gap: 10px;
+  background-color: #ffffff;
+  border-radius: 4px;
+  width: 70px;
+  height: 21px;
+  margin-top: 7px;
+  padding: 1px 7px;
+}
+.smiling .right {
+  width: 67%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+.smiling .card {
+  padding: 33px 40px;
+  background: #f5f5f7;
+}
+.smiling .img-head {
+  display: flex;
+  gap: 13px;
+}
+.smiling .head1 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 24px;
+  letter-spacing: 2.5px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #9e4d2180;
+}
+.smiling .head2 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #263030;
+  width: max-content;
+  margin-top: 4px;
+}
+.smiling .right-des {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: #263030;
+  margin-top: 14px;
+}
+
+@media (max-width: 768px) {
+  .smiling {
+    padding: 40px 0;
+  }
+  .smiling .page-width {
+    padding: 0 16px;
+  }
+
+  .smiling .main {
+    flex-direction: column; /* Stack elements vertically */
+  }
+.smiling .right-des {
+  margin-top: 12px;
+}
+  .smiling .left,
+  .smiling .right {
+    width: 100%;
+  }
+
+  .smiling .right {
+    grid-template-columns: 1fr;
+  }
+
+  .smiling .img1 {
+    background-size: cover;
+    background-position: center;
+    padding: 23px 28px;
+  }
+
+  .smiling .heading {
+    margin: 14px 0;
+    /* width: 353px; */
+    font-family: "Flawsome Regular", sans-serif;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+  }
+
+  .smiling .btn-main {
+    margin-top: 7px;
+  }
+  .smiling .img-head {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    line-height: 18px;
+    letter-spacing: 2.5px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #ffffff;
+  }
+
+  .smiling .btn-main {
+    margin-top: 10px;
+  }
+  .smiling .img-card {
+    margin-top: 24px;
+  }
+
+  .smiling .card {
+    padding: 38px 28px;
+    background: #f5f5f7;
+  }
+  .smiling .img-card {
+    margin-top: 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+
+/* patient-reviews-new */
+.patient-reviews-new {
+  padding: 60px 0px;
+  background: #f5f5f7;
+}
+.patient-reviews-new .page-width {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px;
+}
+.patient-reviews-new .pateint-desc {
+  font-family: "Poppins", sans-serif;
+  font-weight: 500;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  color: #121212;
+  padding-top: 15px;
+}
+.patient-reviews-new .main-heading {
+  font-family: "Flawsome Regular", sans-serif;
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #263030;
+  margin: 0rem;
+}
+.patient-reviews-new .heading-color {
+  color: #9e4d21;
+  font-family: "Flawsome Italic", sans-serif;
+}
+.patient-reviews-new .section-description {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  margin: 0rem;
+  padding: 15px 0 40px;
+  color: #121212;
+}
+.patient-reviews-new .reviews-slider {
+  position: relative;
+  overflow: hidden;
+}
+.patient-reviews-new .reviews-slider::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 11%;
+  height: 100%;
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0) 11.89%,
+    rgba(255, 255, 255, 0.5) 47.03%,
+    #ffffff 105.4%
+  );
+  z-index: 2;
+}
+.patient-reviews-new .reviews-slider::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 11%;
+  height: 100%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 11.89%,
+    rgba(255, 255, 255, 0.5) 47.03%,
+    #ffffff 105.4%
+  );
+  z-index: 2;
+}
+.patient-reviews-new .patient-card {
+  position: relative;
+  background: #fff;
+  overflow: hidden;
+  border-radius: 4px;
+  height: 100%;
+}
+.patient-reviews-new .overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 1;
+}
+.patient-reviews-new .play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  width: 50px;
+  height: 48px;
+  cursor: pointer;
+  border-radius: 0.3125rem;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2;
+}
+.patient-reviews-new .patient-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 4px;
+  display: block;
+  outline: none !important;
+}
+.patient-reviews-new .modal {
+  display: none;
+  position: fixed;
+  z-index: 1000;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.patient-reviews-new .patient-name {
+  font-family: "Glacial Indifference", sans-serif;
+  font-weight: 700;
+  font-size: 1.25rem;
+  line-height: 1.25rem;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  text-transform: capitalize;
+  margin: 0rem;
+  /* padding-top: 0.875rem; */
+  padding-top: 15px;
+  color: #000000;
+}
+.patient-reviews-new .swiper-navigation {
+  position: absolute;
+  top: 50%;
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+.patient-reviews-new img.main-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.patient-reviews-new .swiper-pagination-bullet {
+  background: gray;
+}
+.patient-reviews-new .swiper-pagination-bullet-active {
+  background: black;
+}
+.patient-reviews-new .swiper-pagination-bullets {
+  bottom: 0px !important;
+}
+.patient-reviews-new .swiper-wrapper {
+  margin-bottom: 35px;
+}
+.patient-reviews-new .swiper-pagination-bullet-active {
+  background-color: #647f7f !important;
+  width: 6px !important;
+  height: 6px !important;
+  border-radius: 24px !important;
+  border-width: 1px !important;
+  border: 1px solid #647f7f !important;
+}
+.patient-reviews-new .swiper-pagination-clickable .swiper-pagination-bullet {
+  background-color: transparent;
+  border: 1px solid #647f7f;
+  width: 20px;
+  height: 6px;
+  border-radius: 4px;
+  border-width: 1px;
+  opacity: 1.2;
+}
+.patient-reviews-new .button-position-third {
+  position: relative;
+}
+.patient-reviews-new .swipper-arrow-third {
+  position: absolute;
+  top: -54px;
+  right: -12px;
+  display: flex;
+  gap: 24px;
+  width: 128px;
+}
+.patient-reviews-new .swiper-button-prev {
+  width: 48px !important;
+  height: 48px !important;
+  background: #f8f8f8 !important;
+  border-radius: 50px !important;
+  border: 0.5px solid #121212;
+}
+.patient-reviews-new .swiper-button-prev:after {
+  font-size: 0.875rem !important ;
+  color: #000000 !important;
+}
+.patient-reviews-new .swiper-button-next {
+  width: 48px !important;
+  height: 48px !important;
+  background: #f8f8f8 !important;
+  border-radius: 50px !important;
+  border: 0.5px solid #121212;
+}
+.patient-reviews-new .swiper-button-next:after {
+  font-size: 0.875rem !important ;
+  color: #000000 !important;
+}
+.patient-reviews-new .button-container {
+  margin-top: 50px;
+  display: flex;
+  justify-content: center;
+  gap: 27.63px;
+}
+.patient-reviews-new .button {
+  width: 250px;
+  height: 54px;
+  text-decoration: none;
+  font-family: "Glacial Indifference MD", sans-serif;
+  font-weight: 500;
+  font-size: 1.18vw;
+  line-height: 100%;
+  letter-spacing: 1.32px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  border-radius: 5px;
+}
+.patient-reviews-new .button.red {
+  color: #9e4d21;
+  font-family: Poppins;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: uppercase;
+  width: 168px;
+  height: 42px;
+  border-radius: 4px;
+  border: 1.5px solid var(--Colors-Primary-400, #9e4d21);
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.patient-reviews-new .button.white {
+  background: white;
+  border: 1.32px solid #e0232a;
+  color: #e0232a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 13.16px;
+}
+.patient-reviews-new .svg-arrow-in-btn {
+  max-width: 31.58px;
+  max-height: 31.58px;
+}
+.patient-reviews-new .section-mobile-description {
+  display: none;
+}
+.patient-reviews-new .swiper {
+  position: relative;
+  width: 100%;
+}
+.patient-reviews-new .swiper .swiper-wrapper {
+  position: relative;
+  z-index: 1;
+}
+.patient-reviews-new .swiper-button-prev,
+.swiper-button-next {
+  z-index: 5;
+  background-color: #fff;
+  border-radius: 50%;
+  padding: 10px;
+}
+@media screen and (max-width: 768px) {
+  .patient-reviews-new {
+    padding: 40px 0px;
+  }
+  .patient-reviews-new .page-width {
+    padding: 0 0px 0 16px;
+  }
+  .patient-reviews-new .swiper::before {
+    display: none;
+  }
+  .patient-reviews-new .patient-name {
+    font-size: 1.15rem;
+  }
+  .patient-reviews-new .section-heading {
+    font-family: "Glacial Indifference", sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 30px;
+    letter-spacing: 0px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .patient-reviews-new .main-heading {
+    font-size: 40px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    /* padding: 0 16px; */
+    vertical-align: middle;
+    width: auto;
+  }
+  .patient-reviews-new .section-description {
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    vertical-align: middle;
+    padding: 15px 16px 40px 0;
+  }
+  .patient-reviews-new .swiper-wrapper {
+    margin-bottom: 30px;
+  }
+  .patient-reviews-new .button {
+    width: 183px;
+    height: 40px;
+    font-family: "Glacial Indifference", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 1px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    border-radius: 2.1px;
+  }
+  .patient-reviews-new .button.white {
+    border: 0.054375rem solid #e0232a;
+  }
+  .patient-reviews-new .svg-arrow-in-btn {
+    max-width: 15px;
+    max-height: 15px;
+  }
+  .patient-reviews-new .button-container {
+    gap: 14px;
+    margin: 30px 16px 0 0;
+  }
+  .patient-reviews-new .reviews-slider::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 11%;
+    height: 100%;
+    background: linear-gradient(
+      270deg,
+      rgba(255, 255, 255, 0) 11.89%,
+      rgba(255, 255, 255, 0.5) 47.03%,
+      #ffffff 105.4%
+    );
+    z-index: 1;
+  }
+  .patient-reviews-new .reviews-slider::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 11%;
+    height: 100%;
+    background: transparent;
+    z-index: 1;
+  }
+  .patient-reviews-new .button.white {
+    gap: 8px;
+  }
+  .patient-reviews-new .swipper-arrow-third {
+    display: none;
+  }
+}
+
+/* <!-- straight smile section vedio  --> */
+
+
+.straight-smile {
+    padding: 80px 0 40px;
+}
+.straight-smile .page-width{
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px;
+}
+.straight-smile .container {
+    display: flex;
+    overflow: hidden;
+    width: 100%;
+    gap: 23px;
+  }
+  
+  .straight-smile .content {
+  background: #F5F5F7;
+    padding: 43px 20px;
+    width: 50%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+        border-radius: 6px;
+}
+
+.straight-smile .title {
+    font-family: "Flawsome Regular",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 50px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #263030;
+    vertical-align: middle;
+    text-transform: capitalize;
+    padding: 14px 0 20px;
+}
+.straight-smile .highlight {
+font-family: "Flawsome Italic",sans-serif;
+color: #9E4D21;
+font-weight: 400;
+    font-style: Regular;
+    font-size: 50px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 0%;
+    /* color: #263030; */
+    vertical-align: middle;
+    text-transform: capitalize;
+}
+
+.straight-smile .subtitle {
+    font-family: "Poppin",sans-serif;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 12px;
+    /* leading-trim: NONE; */
+    color: #9E4D21;
+    line-height: 100%;
+    letter-spacing: 2.6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+
+
+
+.straight-smile .list {
+    list-style: none;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.straight-smile .list li {
+    font-family: "Poppins",sans-serif;
+        display: flex;
+    align-items: center;
+    gap: 8px;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    /* leading-trim: NONE; */
+    line-height: 22px;
+    letter-spacing: 0px;
+    color: #263030;
+    vertical-align: middle;
+}
+
+.straight-smile .list li:before {
+    content: "✔ ";
+    background-image: url(images/bg-brown-circle.svg);
+    width: 18px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    height: 18px;
+    color: transparent;
+}
+
+.straight-smile .btn {
+    /* background-color: #d2691e; */
+    font-family: "Poppins",sans-serif;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 12px;
+/* leading-trim: CAP_HEIGHT; */
+line-height: 100%;
+letter-spacing: 2.5px;
+text-align: center;
+vertical-align: middle;
+text-transform: uppercase;
+    border: 1.5px solid var(--Colors-Primary-400, #9E4D21);
+    color: #9E4D21;
+    padding: 17px 41px;
+    border-radius: 4px;
+    cursor: pointer;
+    width: 174px;
+    margin-top: 50px;
+}
+
+
+
+.straight-smile .image {
+    width: 50%;
+    background-color: #e0e0e0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: #777;
+    font-size: 18px;
+    text-align: center;
+}
+.straight-smile .main-image {
+    width: 50%;
+    border-radius: 6px;
+}
+.straight-smile .r-img{
+  width: 100%;
+}
+@media (max-width:768px) {
+  .straight-smile{
+    padding: 40px 0 20px;
+    
+  }
+  .straight-smile .page-width{
+    padding: 0 16px;
+  }
+  .straight-smile .container{
+    display: flex;
+    flex-direction: column-reverse;
+    gap: 14px;
+  }
+  .straight-smile .content{
+    width: 100%;
+  }
+  .straight-smile .main-image{
+    width: 100%;
+  }
+ .straight-smile .title {
+        font-family: "Flawsome Regular",sans-serif;
+        font-weight: 400;
+        font-style: Regular;
+        font-size: 40px;
+        /* leading-trim: NONE; */
+        line-height: 100%;
+        letter-spacing: 0%;
+        vertical-align: middle;
+        padding: 14px 0 16px;
+    }
+    .straight-smile .highlight {
+    font-family: "Flawsome Italic",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 40px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #994C23;
+    vertical-align: middle;
+}
+.straight-smile .list li {
+font-size: 14px
+}
+.straight-smile .btn{
+  /* padding: 12px 9px; */
+  margin-top: 30px;
+}
+}
+
+
+
+
+
+/* <!-- dentalist section mission --> */
+
+.mission {
+  background: #ffffff;
+  padding: 40px 0 80px;
+}
+.mission .page-width {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px;
+}
+.mission .main {
+  display: flex;
+  width: 100%;
+  gap: 23px;
+}
+.mission .left {
+  /* width: 50%; */
+  padding: 53px 20px;
+  background: #f5f5f7;
+  border-radius: 6px;
+}
+.mission .title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 2.6px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #9e4d21;
+}
+.mission .heading {
+  font-family: "Flawsome Regular", sans-serif;
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #263030;
+  padding: 14px 0 20px;
+}
+.mission .h-span {
+  font-family: F "lawsome Regular", sans-serif;
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #9e4d21;
+}
+.mission .des {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: #263030;
+}
+.mission .left-b {
+  margin-top: 50px;
+}
+.mission .btn {
+  display: flex;
+  width: 168px;
+  height: 42px;
+  border: 1.5px solid var(--Colors-Primary-400, #9e4d21);
+  justify-content: center;
+  align-items: center;
+  text-decoration: none;
+  border-radius: 4px;
+  font-family: Poppins;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  text-align: center;
+  vertical-align: middle;
+  color: #9e4d21;
+  text-transform: uppercase;
+}
+
+.mission .right {
+  border-radius: 6px;
+}
+@media (max-width: 768px) {
+  .mission {
+    padding: 40px 0;
+  }
+  .mission .page-width {
+    padding: 0 16px;
+  }
+  .mission .main {
+    flex-direction: column;
+    gap: 20px;
+  }
+  .mission .left {
+    padding: 25px 12px;
+  }
+  .mission .heading {
+    font-family: "Flawsome Regular", sans-serif;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #263030;
+    padding: 14px 0 16px;
+  }
+    .mission .h-span{
+      font-family: "Flawsome Italic", sans-serif;
+    }
+  .mission .des {
+    font-family: Poppins;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0px;
+    vertical-align: middle;
+    color: #263030;
+  }
+  .mission .btn {
+    width: 100%;
+    max-width: 200px;
+    height: 42px;
+    font-size: 12px;
+  }
+  .mission .r-img {
+    max-width: 100%;
+  }
+}
+
+/* <!-- dentalist section form --> */
+
+.form {
+  padding: 87px 0;
+  background: #f5f5f7;
+}
+.form .page-width {
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px;
+}
+.form .top-sec {
+  display: flex;
+  gap: 49px;
+}
+.form .t-left {
+  width: 50%;
+}
+.form .title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 2.6px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #9e4d21;
+}
+.form .heading {
+  font-family: "Flawsome Regular", sans-serif;
+  font-weight: 400;
+  font-size: 50px;
+  line-height: 100%;
+  padding-top: 14px;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #263030;
+}
+.form .h-span {
+  font-family: "Flawsome Italic", sans-serif;
+  font-weight: 400;
+  font-style: italic;
+  font-size: 50px;
+  line-height: 100%;
+  letter-spacing: 0%;
+  vertical-align: middle;
+  color: #9e4d21;
+}
+.form .t-right {
+  width: 50%;
+}
+.form .t-right {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  color: #263030;
+  vertical-align: middle;
+}
+
+.form .b-left {
+  width: 35%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.form .l-top {
+  background: #9e4d21;
+  border-radius: 6px;
+  padding: 40px 40px 36px;
+}
+.form .l-top-title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #ffffff;
+  padding: 2px 0 32px;
+  border-bottom: 1px solid #ffffff26;
+}
+.form .l-top-des-main {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 23px;
+}
+.form .l-top-des {
+  display: flex;
+  justify-content: space-between;
+}
+.form .day-name {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: #ffffff;
+}
+.form .time {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: #ffffff;
+}
+.form .l-bottom {
+  background: #ffffff;
+  display: flex;
+  gap: 32px;
+  border-radius: 6px;
+  padding: 30px 14px;
+}
+.form .l-bottom-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.form .head1 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: #263030;
+}
+.form .head2 {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #263030;
+}
+.form .bottom-sec {
+  display: flex;
+  gap: 30px;
+  margin-top: 46px;
+}
+.form .b-right {
+  width: 65%;
+  padding: 53px 50px;
+  background: #ffffff;
+  border-radius: 10px;
+}
+
+.form .instruction {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: #263030;
+  padding-bottom: 35px;
+}
+.from-group-main {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  /* gap: 25px; */
+  row-gap: 25px;
+  column-gap: 72px;
+}
+.form .p-text {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: #263030;
+  padding: 17px 20px;
+  background: #f5f5f7;
+  border-radius: 4px;
+  width: 100%;
+  border: none;
+}
+
+.form .check-heading {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #263030;
+  padding: 27px 0 24px;
+}
+
+.form .btn {
+  font-family: "Poppins", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 17px 41px;
+  background: #9e4d21;
+  cursor: pointer;
+  text-decoration: none;
+}
+.form .reason {
+  /* margin-bottom: 45px; */
+  display: flex;
+  justify-content: space-between;
+}
+.icon-main {
+  align-items: center;
+  display: flex;
+  gap: 7px;
+}
+.form .icon:checked {
+  accent-color: #9e4d21;
+}
+.form .icon:checked + .r-span {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: #9e4d21;
+}
+.form .r-span {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 20px;
+  letter-spacing: 0.1px;
+  vertical-align: middle;
+  color: #263030;
+}
+.form .main-btn {
+  margin-top: 45px;
+}
+
+@media (max-width: 768px) {
+  .form {
+    padding: 40px 0 40px;
+    background: #f5f5f7;
+  }
+  .form .page-width {
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 16px;
+  }
+  .form .top-sec {
+    display: flex;
+    gap: 14px;
+    flex-direction: column;
+  }
+  .form .t-left {
+    width: 100%;
+  }
+  .form .heading {
+    font-family: "Flawsome Regular", sans-serif;
+    font-weight: 400;
+    font-size: 40px;
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+
+    color: #263030;
+  }
+  .form .t-right {
+    font-family: "Poppins", sans-serif;
+    font-weight: 400;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    color: #263030;
+    vertical-align: middle;
+    width: 100%;
+  }
+  .form .bottom-sec {
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+    margin-top: 46px;
+  }
+  .form .b-left {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  .form .l-bottom {
+    background: #ffffff;
+    display: flex;
+    gap: 32px;
+    border-radius: 6px;
+    padding: 30px 14px;
+  }
+  .form .img-phone {
+    padding: 15px 0 0;
+  }
+  .form .b-right {
+    width: 100%;
+    padding: 25px 20px;
+    background: #ffffff;
+    border-radius: 10px;
+  }
+  .from-group-main {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  .form .reason {
+    /* margin-bottom: 45px; */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 14px;
+  }
+  .form .check-heading {
+    font-family: "Poppins", sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 100%;
+    letter-spacing: 2.5px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #263030;
+    padding: 20px 0;
+  }
+}
+
+/* footer-dentalist */
+.footer-dentalist {
+  background: var(--Colors-Secondary-500, #263030);
+}
+.footer-dentalist .page-width {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.footer-dentalist .main-wrapper-with-btns {
+  padding: 60px 150px;
+}
+.footer-dentalist .main-wrapper-footer-dentalist {
+  display: flex;
+  width: 100%;
+  gap: 90px;
+}
+.footer-dentalist .text-opening {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 2.5px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: var(--Colors-Neutral-1000, #ffffff);
+  padding: 20px 0;
+}
+.footer-dentalist .text-hour {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  color: var(--Colors-Neutral-1000, #ffffff);
+}
+.footer-dentalist .svg-dentalist-footer {
+  max-width: 266px;
+  height: auto;
+}
+.footer-dentalist .main-text-hour {
+  display: flex;
+  flex-direction: column;
+}
+.footer-dentalist .footer-menu-with-social {
+  display: flex;
+  justify-content: space-between;
+}
+.footer-dentalist .main-menu-tratment {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.footer-dentalist .footer-menu-with-social {
+  display: grid;
+  width: 75%;
+  grid-template-columns: 1fr 1fr 1fr 1fr;
+  justify-content: space-between;
+}
+.footer-dentalist .logo-with-opening-hour {
+  width: 25%;
+}
+.footer-dentalist .text-menu-title {
+  font-family: "Poppins", sans-serif;
+  font-weight: 700;
+  font-size: 12px;
+  line-height: 16px;
+  max-width: 176px;
+  letter-spacing: 2.5px;
+  vertical-align: middle;
+  text-transform: uppercase;
+  color: #fff;
+}
+.footer-dentalist .menu-anchor {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 19px;
+  letter-spacing: -0.15px;
+  vertical-align: middle;
+  color: #fff;
+  text-decoration: none;
+}
+.footer-dentalist .main-text-anchor {
+  display: flex;
+  gap: 10px;
+  flex-direction: column;
+  margin-top: 17px;
+}
+.footer-dentalist .main-social-icon {
+  display: flex;
+  gap: 16px;
+  margin-top: 16px;
+}
+.footer-dentalist .main-button-footer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin: 90px 0 70px;
+}
+.footer-dentalist .btn-book-footer {
+  height: 42px;
+  width: 187px;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 100%;
+  letter-spacing: 2.5px;
+  text-align: center;
+  vertical-align: middle;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #ffffff;
+  border: 1.5px solid var(--Colors-Neutral-1000, #ffffff);
+  border-radius: 4px;
+}
+.footer-dentalist .address-footer {
+  font-family: "Poppins", sans-serif;
+  font-weight: 400;
+  font-size: 14px;
+  line-height: 24px;
+  letter-spacing: 0px;
+  vertical-align: middle;
+  color: #ffffff;
+  padding-top: 25px;
+  text-align: center;
+  border-top: 1px solid var(--Colors-Neutral-1000, #ffffff);
+}
+.footer-dentalist .address-bold {
+  font-weight: 700;
+}
+@media (max-width: 768px) {
+  .footer-dentalist .main-wrapper-with-btns {
+    padding: 40px 25px;
+  }
+  .footer-dentalist .main-wrapper-footer-dentalist {
+    flex-direction: column;
+    gap: 30px;
+  }
+  .footer-dentalist .logo-with-opening-hour {
+    width: 100%;
+  }
+  .footer-dentalist .footer-menu-with-social {
+    width: 100%;
+    grid-template-columns: 1fr 1fr;
+    row-gap: 35px;
+    column-gap: 19px;
+  }
+  .footer-dentalist .main-button-footer {
+    margin: 40px 0 30px;
+    flex-direction: column;
+    gap: 15px;
+  }
+  .footer-dentalist .text-opening {
+    padding: 40px 0 20px;
+  }
+  .footer-dentalist .main-text-anchor {
+    margin-top: 10px;
+    gap: 8px;
+  }
+  .footer-dentalist .address-footer {
+    padding-top: 10px;
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 2.5px;
+    text-align: center;
+  }
+  .footer-dentalist .text-menu-title {
+    font-size: 11.67px;
+    line-height: 15.56px;
+    letter-spacing: 2.43px;
+    vertical-align: middle;
+    text-transform: uppercase;
+  }
+  .footer-dentalist .menu-anchor {
+    font-size: 13.62px;
+    line-height: 18.48px;
+    letter-spacing: -0.15px;
+    vertical-align: middle;
+  }
+  .footer-dentalist .btn-book-footer {
+    width: 197px;
+  }
+}
+
+    /* <!-- section  beautiful  --> */
+
+    .beautiful {
+    padding: 80px 0;
+    background: #FFF;
+}
+.beautiful .page-width{
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px;
+}
+.beautiful .title {
+    font-family: "Poppins",sans-serif;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 12px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    color: #9E4D21;
+    letter-spacing: 2.6px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    text-align: center;
+}
+.beautiful .span-h {
+    font-family: "Flawsome Italic",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 50px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 0%;
+    color: #9E4D21;
+    vertical-align: middle;
+}
+.beautiful .main-heading {
+    font-family: "Flawsome Regular",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    text-align: center;
+    font-size: 50px;
+    padding: 14px 0 40px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #000;
+    text-transform: capitalize;
+}
+.beautiful .main-cards {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+}
+.beautiful .card-one {
+    display: flex;
+    /* background: #FFFFFF; */
+    flex-direction: column;
+    gap: 24px;
+}
+.beautiful .card-one-p1 {
+    padding: 42px 36px;
+    background: #F5F5F7;
+    border-radius: 6px;
+}
+.beautiful .p1-top {
+    display: flex;
+    gap: 14px;
+}
+.main-h1-h2 {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+.beautiful .h-1 {
+    font-family: "Poppins",sans-serif;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 12px;
+    /* leading-trim: NONE; */
+    line-height: 24px;
+    color: #9E4D2180;
+    letter-spacing: 2.5px;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+.beautiful .h-2 {
+    font-family: "Poppins",sans-serif;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 14px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 2.5px;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #263030;
+}
+.beautiful .p1-des {
+    font-family: "Poppins",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    /* leading-trim: NONE; */
+    line-height: 22px;
+    padding-top: 30px;
+    max-width: 308px;
+    letter-spacing: 0px;
+    vertical-align: middle;
+    color: #263030;
+}
+.beautiful .double-teeth {
+    width: 384px;
+    height: auto;
+    border-radius: 6px;
+}
+@media (max-width: 768px) {
+  .beautiful{
+    padding: 40px 0;
+  }
+  .beautiful .page-width{
+    padding: 0 16px;
+  }
+  .beautiful .main-heading{
+    font-size: 40px;
+    padding: 14px 0 30px;
+  }
+  .beautiful .main-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    align-items: center;
+}
+.beautiful .card-one{
+  gap: 14px;
+}
+.beautiful .double-teeth {
+    width: 358px;
+    height: auto;
+    border-radius: 6px;
+}
+.beautiful .p1-des{
+  max-width: 338px;
+}
+.beautiful .card-one-p1 {
+  padding: 42px 24px;
+}
+}
+
+/* <!-- section  whitening   --> */
+
+.whitening {
+  padding: 80px 0;
+  background: #9E4D21;
+}
+.whitening .page-width{
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px;
+}
+.whitening .title {
+    font-family: "Poppins",sans-serif;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 12px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 20%;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #FFFFFF;
+}
+.whitening .main-heading {
+    font-family: "Flawsome Regular",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 50px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 0%;
+    padding: 14px 0 40px;
+    vertical-align: middle;
+    text-align: center;
+    align-items: start;
+    text-transform: capitalize;
+    color: #FFFFFF;
+}
+.whitening .main-card {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 23px;
+}
+.whitening .card-start {
+    position: relative; /* Make sure the element is positioned correctly for pseudo-elements */
+    background-image: url(images/e1de3518f8ae7448bcb51f2d915ff6d29c6c2f53.png);
+    height: 485px;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+    display: flex;
+    align-items: end;
+}
+
+.whitening .card-start::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 34.6%, rgba(0, 0, 0, 0.5) 52.98%, #000000 100%);
+    border-radius: 6px;
+    z-index: 1; /* Ensure it appears above the image but below content */
+}
+
+.whitening .card-start > * {
+    position: relative;
+    z-index: 2; /* Ensure content (text, etc.) is above the gradient */
+}
+.whitening .card-head {
+    font-family: "Poppins",sans-serif;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 14px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 2.4px;
+    color: #FFFFF8;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+.whitening .card-des {
+    font-family: "Poppins",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    /* leading-trim: NONE; */
+    padding: 13px 0 30px;
+    line-height: 22px;
+    color: #FFFFFF;
+    letter-spacing: 0.1px;
+    vertical-align: middle;
+}
+.whitening .tab-a {
+    font-family: "Poppins",sans-serif;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 12px;
+    /* leading-trim: CAP_HEIGHT; */
+    line-height: 100%;
+    letter-spacing: 2.4px;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 16px 33px;
+    border-radius: 4px;
+    border: 1.44px solid var(--Colors-Neutral-1000, #FFFFFF);
+}
+.whitening .main-text-card {
+    padding: 0 22px 38px;
+}
+
+@media (max-width: 768px) {
+  .whitening{
+    padding: 40px 0;
+  }
+  .whitening .page-width{
+    padding: 0 16px;
+  }
+  .whitening .main-card {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 20px;
+}
+  .whitening .title {
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 12px;
+    line-height: 100%;
+    letter-spacing: 2.5px;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: uppercase;
+    text-align: start;
+    color: #FFFFFF;
+}
+.whitening .main-heading {
+    font-family: "Flawsome Regular",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 40px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    text-transform: capitalize;
+    color: #FFF;
+    text-align: start;
+    padding: 14px 0 30px ;
+}
+}
+
+          /* <!-- section Dentistry    --> */
+
+          .Dentistry{
+            padding: 80px 0;
+             background: #9E4D21;
+}
+.Dentistry .page-width{
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px;
+}
+.Dentistry .title {
+    color: #FFF;
+    font-family: "Poppins",sans-serif;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 12px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 2.2px;
+    text-align: start;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+.Dentistry .main-heading {
+    font-family: "Flawsome Regular",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 50px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    text-transform: capitalize;
+    color: #FFF;
+    padding: 14px 0 40px;
+}
+.Dentistry .span-h{
+  font-family: "Flawsome Italic",sans-serif;
+}
+.Dentistry .card-start {
+    position: relative; /* Make sure the element is positioned correctly for pseudo-elements */
+    background-image: url(images/306bd40627b82e6e4e1c9959c5cca7879130be96.png);
+    height: 446px!important;
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center;
+    border-radius: 6px;
+    display: flex;
+    align-items: end;
+}
+
+.Dentistry .card-start::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 34.6%, rgba(0, 0, 0, 0.5) 52.98%, #000000 100%);
+    border-radius: 6px;
+    z-index: 1; /* Ensure it appears above the image but below content */
+}
+
+.Dentistry .card-start > * {
+    position: relative;
+    z-index: 2; /* Ensure content (text, etc.) is above the gradient */
+}
+.Dentistry .card-head {
+    font-family: "Poppins",sans-serif;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 14px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 2.4px;
+    color: #FFFFF8;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+.Dentistry .card-des {
+    font-family: "Poppins",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 16px;
+    /* leading-trim: NONE; */
+    padding: 13px 0 30px;
+    line-height: 22px;
+    color: #FFFFFF;
+    letter-spacing: 0.1px;
+    vertical-align: middle;
+}
+.Dentistry .tab-a {
+    font-family: "Poppins",sans-serif;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 12px;
+    /* leading-trim: CAP_HEIGHT; */
+    line-height: 100%;
+    letter-spacing: 2.4px;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    text-decoration: none;
+    padding: 16px 33px;
+    border-radius: 4px;
+    border: 1.44px solid var(--Colors-Neutral-1000, #FFFFFF);
+}
+.Dentistry .main-text-card {
+    padding: 0 22px 38px;
+}
+.Dentistry .swiper-button-prev{
+    width: 43px !important;
+    height: 43px !important;
+    background: #FFFFFF;
+    border-radius: 140px;
+}
+.Dentistry .swiper-button-next{
+    width: 43px !important;
+    height: 43px !important;
+    background:#FFFFFF;
+    border-radius: 140px;
+}
+.Dentistry .swiper-button-prev:after{
+    content: 'prev';
+    color: #000 !important;
+font-size: 14px !important;
+}
+.Dentistry .swiper-button-next:after {
+
+ content: 'next';
+  color: #000 !important;
+  font-size: 14px !important;
+}
+.Dentistry .s-button-main {
+    position: absolute;
+    right: 9%;
+    /* top: -13%; */
+    margin-top: -59px;
+    left: 82%;
+}
+
+@media (max-width: 768px) {
+  .Dentistry{
+    padding: 40px 0;
+  }
+  .Dentistry .page-width{
+    padding: 0 16px;
+  }
+  .Dentistry .s-button-main{
+    display: none;
+  }
+  .Dentistry .title{
+    letter-spacing: 2.2px;
+  }
+  .Dentistry .main-heading{
+            padding: 14px 0 16px;
+        font-size: 40px;
+  }
+}
+
+/* <!-- section Affordable   --> */
+
+.affordable{
+background: #FFF;
+padding: 80px 0;
+}
+.affordable .page-width{
+max-width: 1440px;
+margin: 0 auto;
+padding: 0 120px;
+}
+.affordable .main-left-right{
+    display: flex;
+    gap: 97px;
+    align-items: start;
+}
+.affordable .left{
+  width: 40%;
+      position: sticky;
+    top: 0;
+}
+.affordable .heading {
+    font-family: "Flawsome Regular",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 50px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 0%;
+    vertical-align: middle;
+    color: #263030;
+    text-transform: capitalize;
+}
+.affordable .span-h{
+  font-family:  "Flawsome Italic",sans-serif;
+  color: #9E4D21;
+}
+.affordable .description {
+   font-family: "Poppins",sans-serif;
+font-weight: 400;
+font-style: Regular;
+font-size: 16px;
+/* leading-trim: NONE; */
+line-height: 22px;
+letter-spacing: 0px;
+vertical-align: middle;
+
+    color: #121212;
+    padding: 40px 0 30px;
+}
+.affordable .tabb {
+    padding: 13px 18px;
+    background: #9E4D21;
+    border-radius: 3px;
+    max-width: 251px;
+}
+.affordable .left-a {
+   font-family: "Poppins",sans-serif;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 12px;
+text-decoration: none;
+/* leading-trim: CAP_HEIGHT; */
+line-height: 100%;
+letter-spacing: 2.5px;
+text-align: center;
+vertical-align: middle;
+text-transform: uppercase;
+
+    color: #FFF;
+}
+.affordable .right{
+  width: 60%;
+      display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+.right-inner-section{
+  background: #F5F5F7;
+  padding: 40px 20px;
+  
+}
+
+.affordable .right-top {
+    display: flex;
+    justify-content: space-between;
+}
+.affordable .h1 {
+    font-family: "Poppins",sans-serif;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 20px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 2.5px;
+    color: #9E4D21;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+.affordable .h2 {
+    font-family: "Poppins",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    border-bottom: 1px solid #263030;
+    max-width: fit-content;
+    padding: 10px 0;
+    font-size: 15.91px;
+    /* leading-trim: NONE; */
+    line-height: 24.86px;
+    color: #263030;
+    letter-spacing: 0%;
+    vertical-align: middle;
+}
+.affordable .list-head-main {
+    display: flex;
+    /* justify-content: space-between; */
+    gap: 110px;
+    padding: 30px 0 22px;
+}
+.affordable .list-head {
+    font-family: "Poppins",sans-serif;
+    font-weight: 700;
+    font-style: Bold;
+    font-size: 16px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    color: #263030;
+    letter-spacing: 2.5px;
+    vertical-align: middle;
+    text-transform: uppercase;
+}
+.affordable .list-start {
+    /* display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 120px; */
+}
+.affordable .container {
+            box-sizing: border-box;
+                display: grid;
+    grid-template-columns: 1fr 1fr;
+            font-family: Arial, sans-serif;
+            column-gap: 55px;
+            row-gap: 17px;
+        }
+        .affordable .list-item {
+            display: flex;
+            align-items: center;
+            
+    font-family: "Poppins",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 15.91px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    color: #263030;
+    letter-spacing: 0%;
+    vertical-align: middle;
+        }
+        .affordable .list-item::before {
+    content: "✔";
+    color: #FFF;
+    margin-right: 8px ;
+    font-size: 14px;
+    background: #9E4D21;
+    width: 18px!important;
+    height: 18px!important;
+    border-radius: 13px;
+    display: flex;
+    justify-content: center;
+}
+        .affordable .num-text {
+    font-family: "Poppins",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 24px;
+    /* leading-trim: NONE; */
+    line-height: 24.86px;
+    padding: 32px 0;
+        border-bottom: 1px solid #263030;
+    letter-spacing: 0%;
+    color: #263030;
+    vertical-align: middle;
+}
+.affordable .span-n {
+font-family: "Poppins",sans-serif;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 24px;
+/* leading-trim: NONE; */
+line-height: 24.86px;
+letter-spacing: 0%;
+vertical-align: middle;
+
+}
+.affordable .b-text {
+font-family: "Poppins",sans-serif;
+font-weight: 600;
+font-style: SemiBold;
+font-size: 16px;
+/* leading-trim: NONE; */
+line-height: 100%;
+letter-spacing: 0%;
+vertical-align: middle;
+color: #263030;
+
+}
+.affordable .button-text-main{
+    display: flex;
+    align-items: center;
+    padding-top: 24px;
+    gap: 27px;
+    justify-content: space-between;
+}
+@media (max-width: 768px) {
+  .affordable{
+    padding: 40px 0;
+  }
+  .affordable .page-width{
+    padding: 0 16px;
+  }
+.affordable .main-left-right{
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+.affordable .left{
+  width: 100%;
+  position: unset;
+}
+.affordable .right{
+  width: 100%;
+}
+.affordable .heading{
+  font-size: 40px;
+}
+.affordable .description{
+  padding:14px 0 30px ;
+}
+.affordable .tabb{
+  margin: 0 auto;
+}
+.right-inner-section{
+  padding: 40px 12px;
+}
+.affordable .h1 {
+font-size: 16px;
+    line-height: 100%;
+    letter-spacing: 1.3px;
+    
+}
+.affordable .h2{
+      /* max-width: 180px; */
+    padding: 5px 0;
+    font-size: 13.91px;
+}
+.affordable .right-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 90px;
+}
+.affordable .list-head-main {
+    display: flex;
+    /* justify-content: space-between; */
+    gap: 10px;
+    padding: 20px 0 16px;
+}
+.affordable .list-head{
+  font-size: 14px;
+  letter-spacing: 1.39px;
+}
+.affordable .num-text{
+  font-size: 16px;
+    line-height: 13.86px;
+    padding: 20px 0;
+}
+.affordable .span-n{
+  font-size: 16px;
+    line-height: 13.86px;
+  
+}
+.affordable .button-text-main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 14px;
+    gap: 12px;
+    /* justify-content: space-between; */
+}
+.affordable .list-item{
+  font-size: 12px;
+}
+.affordable .container {
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    font-family: Arial, sans-serif;
+    column-gap: 10px;
+    row-gap: 14px;
+}
+.affordable .list-item::before{
+  width: 14px;
+  height: 14px;
+  align-items: center;
+}
+}
+
+/* <!-- section vedio  --> */
+
+.vedio {
+  padding: 80px 0;
+}
+.vedio .page-width{
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 120px;
+}
+.vedio .title {
+    font-family: "Poppins",sans-serif;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 12px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 2.6px;
+    vertical-align: middle;
+    color: #FFFFFF;
+    text-transform: uppercase;
+}
+.vedio .heading {
+    font-family: "Flawsome Regular",sans-serif;
+    font-weight: 400;
+    font-style: Regular;
+    font-size: 50px;
+    /* leading-trim: NONE; */
+    line-height: 100%;
+    letter-spacing: 0%;
+    text-align: center;
+    padding: 14px 0 30px;
+    color: #FFFFFF;
+    vertical-align: middle;
+}
+.vedio .span-h{
+  font-family:  "Flawsome Italic",sans-serif;
+}
+.vedio .btn-1 {
+    text-decoration: none;
+    font-family: "Poppins", sans-serif;
+    background: #FFFFFF33;
+    backdrop-filter: blur(20px);
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 12px;
+  
+    line-height: 100%;
+    letter-spacing: 2.5px;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    padding: 17px 40px;
+    border: 1.5px solid #FFFFFF;
+    border-radius: 4px;
+}
+.vedio .btn {
+    text-decoration: none;
+    font-family: "Poppins", sans-serif;
+    font-weight: 600;
+    font-style: SemiBold;
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    line-height: 100%;
+    letter-spacing: 2.5px;
+    text-align: center;
+    vertical-align: middle;
+    text-transform: uppercase;
+    color: #FFFFFF;
+    padding: 13px 40px;
+    border: 1.5px solid #FFFFFF;
+    border-radius: 4px;
+
+}
+.vedio .btn:hover{
+  background: #FFFFFF33;
+    backdrop-filter: blur(20px);
+}
+.vedio .main-a {
+    display: flex;
+    gap: 24px;
+    /* justify-content: center; */
+    align-items: center;
+}
+
+/* Container with video background */
+.vedio .video-background {
+    position: relative;
+    width: 100%; /* Set width to 1200px */
+    height: 600px; /* Set height to 600px */
+    overflow: hidden;
+    border-radius: 12px;
+}
+.vedio .video-background::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0) 37.5%, #000000 100%);
+    z-index: 1; /* Ensure it's above the video but below content */
+}
+
+/* Style for the video itself */
+.vedio .video-background video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%; /* Set video width to match the container */
+    height: 600px; /* Set video height to match the container */
+    object-fit: cover; /* Ensure the video covers the entire container without distorting */
+}
+
+
+        /* Container for headings and buttons */
+        .vedio .content {
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+            color: white;
+            z-index: 1;
+        }
+
+        @media (max-width: 768px) {
+  .vedio{
+    padding: 40px 0;
+  }
+  .vedio .page-width{
+    padding: 0 16px;
+  }
+  .vedio .heading {
+padding: 14px 0 24px;
+width: max-content;
+font-size: 40px;
+}
+.vedio .btn{
+  display: none;
+}
+.vedio .btn-1{
+  margin: 0 auto;
+}
+.vedio .content {
+ bottom: -40px;
+}
+        }
+
+       

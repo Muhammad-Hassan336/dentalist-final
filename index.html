@@ -1,0 +1,957 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+
+    <header class="sticky-header" id="mainStickyHeader">
+        <a href="#" class="logo1">
+             <img class="social-icon-svg" src="images/Link (5).svg" alt="">
+                            <img class="social-icon-svg" src="images/Link (6).svg" alt="">
+        </a>
+        <nav class="main-nav">
+            <ul>
+                <li>
+                    <a href="#about-us" class="dropdown-toggle">About Us</a>
+                    <img class="down-img" src="images/down-icon.svg.svg" alt="">
+                    <ul class="dropdown">
+                        <li><a href="#our-mission">Our Mission</a></li>
+                        <li><a href="#our-team">Our Team</a></li>
+                    </ul>
+                </li>
+                <div class="line"></div>
+                <li>
+                    <a href="#treatments" class="dropdown-toggle">Treatments</a>
+                    <img class="down-img" src="images/down-icon.svg.svg" alt="">
+                    <ul class="dropdown">
+                        <li><a href="#therapy">Therapy</a></li>
+                        <li><a href="#surgery">Surgery</a></li>
+                    </ul>
+                </li>
+                <div class="line"></div>
+                <li><a href="#contact-us">Contact Us</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <script>
+        const stickyHeader = document.getElementById('mainStickyHeader');
+        const scrollThreshold = 20; // The number of pixels to scroll before the header appears on mobile
+
+        let isHeaderVisible = false; // Track current state to avoid redundant class toggles
+        let scrollTimeout; // For throttling scroll event
+
+        function handleScroll() {
+            const currentScrollY = window.scrollY;
+            const isMobile = window.innerWidth <= 768; // Define your mobile breakpoint
+
+            if (isMobile) {
+                // Mobile-specific logic: header appears/disappears on scroll
+                if (currentScrollY > scrollThreshold && !isHeaderVisible) {
+                    stickyHeader.classList.add('scrolled');
+                    isHeaderVisible = true;
+                } else if (currentScrollY <= scrollThreshold && isHeaderVisible) {
+                    stickyHeader.classList.remove('scrolled');
+                    isHeaderVisible = false;
+                }
+            } else {
+                // Desktop logic: header is always visible (handled by CSS)
+                // Ensure the 'scrolled' class is always present on desktop if it's meant to be fixed
+                // This prevents issues if the window is resized from mobile to desktop while scrolled
+                if (!stickyHeader.classList.contains('scrolled')) {
+                    stickyHeader.classList.add('scrolled');
+                }
+            }
+        }
+
+        // Throttling the scroll event for performance
+        window.addEventListener('scroll', () => {
+            if (scrollTimeout) {
+                clearTimeout(scrollTimeout);
+            }
+            scrollTimeout = setTimeout(handleScroll, 10); // Check scroll every 10ms
+        });
+
+        // Re-evaluate header state on window resize (e.g., if user resizes from mobile to desktop)
+        window.addEventListener('resize', () => {
+            // Clear any pending scroll checks
+            if (scrollTimeout) {
+                clearTimeout(scrollTimeout);
+            }
+            // Immediately re-run handleScroll to adjust for new screen size
+            handleScroll();
+        });
+
+        // Initial check in case the page loads already scrolled down or on desktop
+        document.addEventListener('DOMContentLoaded', handleScroll);
+    </script>
+
+
+    <section class="hero-section-dentalist" style="position: relative; overflow: hidden;">
+    <div class="page-width">
+        <div class="main-wrapper-hero-section">
+            <div class="main-overlay-button-pos">
+                <?php 
+                $title = get_sub_field('title');
+                $description = get_sub_field('description');
+                $cta = get_sub_field('cta');
+                $cta_url = get_sub_field('cta_url');
+                $stars_image = get_sub_field('stars_image');
+                $google_reviews_text = get_sub_field('google_reviews_text');
+                $background_video = get_sub_field('background_video');
+                ?>
+                <div class="overlay-hero">
+                    <div class="sub-title">Composite <span class="span-h"> Bonding</span></div>
+                    <div class="description">Experience pain-free, modern dentistry with treatments designed to keep your teeth healthy and your smile bright.</div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Background video -->
+    <img id="heroVideo" class="hero-video-bg" src="images/bg-hero.svg" alt="">
+    <!-- <video id="heroVideo" class="hero-video-bg" autoplay muted loop playsinline preload="auto" poster="">
+        <source src="<?php echo($background_video);?>" type="video/mp4" />
+        Your browser does not support the video tag.
+    </video> -->
+</section>
+
+<!-- <script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const menuToggle = document.getElementById('menuToggle');
+        const fullScreenNav = document.getElementById('fullScreenNav');
+        const closeNav = document.getElementById('closeNav');
+
+        // Event listener to open the menu
+        if (menuToggle) {
+            menuToggle.addEventListener('click', function () {
+                fullScreenNav.classList.add('open');
+                // You might also want to hide the menuToggle itself
+                menuToggle.style.visibility = 'hidden';
+                menuToggle.style.opacity = '0';
+            });
+        }
+
+        // Event listener to close the menu
+        if (closeNav) {
+            closeNav.addEventListener('click', function () {
+                fullScreenNav.classList.remove('open');
+                // Show the menuToggle again after the animation completes
+                // Use setTimeout to match the transition duration
+                setTimeout(() => {
+                    menuToggle.style.visibility = 'visible';
+                    menuToggle.style.opacity = '1';
+                }, 500); // Match this with the CSS transition duration (0.5s)
+            });
+        }
+    });
+</script> -->
+<script>
+    const video = document.getElementById("heroVideo");
+    const playPauseIcon = document.getElementById("playPauseIcon");
+
+    function toggleVideo() {
+        if (!video) return;
+
+        if (video.paused) {
+            video.play();
+            playPauseIcon.classList.remove("play-icon");
+            playPauseIcon.classList.add("pause-icon");
+        } else {
+            video.pause();
+            playPauseIcon.classList.remove("pause-icon");
+            playPauseIcon.classList.add("play-icon");
+        }
+    }
+</script>
+
+
+<!--  dentalist section procedures -->
+    <section class="Procedures">
+      <div class="page-width">
+        <div class="main">
+          <div class="title">Treatments</div>
+          <div class="heading">
+            Our Top <span class="h-span">Procedures</span>
+          </div>
+          <div class="card">
+            <div class="card-one">
+              <div class="img-main">
+                <img class="card-img" src="images/d1.svg" alt="" />
+              </div>
+              <div class="img-heading">
+                <div class="head">Invisalign Loughborough</div>
+                <img class="c-img" src="images/arrow.svg" alt="" />
+              </div>
+            </div>
+
+            <!-- 2 -->
+
+            <div class="card-one">
+              <div class="img-main">
+                <img class="card-img" src="images/d1.svg" alt="" />
+              </div>
+              <div class="img-heading">
+                <div class="head">Invisalign Loughborough</div>
+                <img class="c-img" src="images/arrow.svg" alt="" />
+              </div>
+            </div>
+
+            <!-- 3 -->
+
+            <div class="card-one">
+              <div class="img-main">
+                <img class="card-img" src="images/d1.svg" alt="" />
+              </div>
+              <div class="img-heading">
+                <div class="head">Invisalign Loughborough</div>
+                <img class="c-img" src="images/arrow.svg" alt="" />
+              </div>
+            </div>
+
+            <!-- 4 -->
+
+            <div class="card-one">
+              <div class="img-main">
+                <img class="card-img" src="images/d1.svg" alt="" />
+              </div>
+              <div class="img-heading">
+                <div class="head">Invisalign Loughborough</div>
+                <img class="c-img" src="images/arrow.svg" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!--about-us-dentalist  -->
+    <section class="about-us-dentalist">
+        <div class="page-width">
+            <div class="main-wrapper-about-us">
+                <div class="main-left-block">
+                    <div class="subtitle">About us</div>
+                    <div class="title">Leading Dentist Clinic in <span class="title-italic">Loughborough</span> </div>
+                    <div class="description">At The Dentalist, we believe your smile is your power. We make high-quality
+                        dental care accessible, affordable, and full of heart. Our team brings compassion, honesty, and
+                        modern energy to every visit—redefining what dental care should feel like. Ready to experience
+                        it? Book your FREE consultation today.</div>
+                    <div class="main-wrapper-btn-popup">
+                        <div class="main-btn">
+                            <a class="btn-read-more" href="">Read More</a>
+                        </div>
+                        <div class="main-popup" id="videoTrigger">
+                            <img class="svg-play" src="images/Border (3).svg" alt="">
+                            <div class="watch-our-film">Watch our film</div>
+                        </div>
+                        <div id="videoPopup" class="video-popup" style="display: none;">
+                            <div class="video-popup-content">
+                                <span class="close-popup">×</span>
+                                <video id="myVideoPlayer" controls playsinline>
+                                    <source src="images/Hero2.mp4" type="video/mp4">
+                                    Your browser does not support the video tag.
+                                </video>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-right-block">
+                    <div class="swiper mySwiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide">
+                                <img class="right-img-doctor" src="images/Moira Cosmetic Dental Image.svg" alt="">
+                            </div>
+                            <div class="swiper-slide">
+                                <img class="right-img-doctor" src="images/Moira Cosmetic Dental Image.svg" alt="">
+                            </div>
+                            <div class="swiper-slide">
+                                <img class="right-img-doctor" src="images/Moira Cosmetic Dental Image.svg" alt="">
+                            </div>
+                            <div class="swiper-slide">
+                                <img class="right-img-doctor" src="images/Moira Cosmetic Dental Image.svg" alt="">
+                            </div>
+                        </div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <script>
+        var swiper = new Swiper(".mySwiper", {
+            spaceBetween: 0,
+            loop: true,
+            speed: 1000,
+            pagination: {
+                el: ".swiper-pagination",
+                clickable: true,
+            },
+            autoplay: {
+                delay: 3000,
+                disableOnInteraction: false,
+            },
+        });
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            var videoTrigger = document.getElementById("videoTrigger");
+            var videoPopup = document.getElementById("videoPopup");
+            var closePopup = document.querySelector(".close-popup");
+            var videoPlayer = document.getElementById("myVideoPlayer");
+
+            if (videoTrigger) {
+                videoTrigger.onclick = function () {
+                    videoPopup.style.display = "flex";
+                    if (videoPlayer) {
+                        videoPlayer.play();
+                    }
+                };
+            }
+
+            if (closePopup) {
+                closePopup.onclick = function () {
+                    videoPopup.style.display = "none";
+                    if (videoPlayer) {
+                        videoPlayer.pause();
+                        videoPlayer.currentTime = 0;
+                    }
+                };
+            }
+
+            window.onclick = function (event) {
+                if (event.target == videoPopup) {
+                    videoPopup.style.display = "none";
+                    if (videoPlayer) {
+                        videoPlayer.pause();
+                        videoPlayer.currentTime = 0;
+                    }
+                }
+            };
+        });
+    </script>
+
+
+   <!-- dentalist section smiling -->
+
+    <section class="smiling">
+      <div class="page-width">
+        <div class="main">
+          <div class="left">
+            <div class="title">TREATMENTS</div>
+            <div class="heading">
+              Four Steps to <span class="h-span">Smiling</span>
+            </div>
+            <div class="des">
+              Achieve your dream smile easily with our expert simple steps.
+            </div>
+            <div class="img-card">
+              <div class="img1">
+                <div class="img-head">Composite Bonding in Loughborough</div>
+                <div class="btn-main">
+                  <div class="btn-h">5% Off</div>
+                  <img class="b-a-img" src="images/b-arrow.svg" alt="" />
+                </div>
+              </div>
+              <!-- 2 -->
+              <div class="img1">
+                <div class="img-head">Composite Bonding in Loughborough</div>
+                <div class="btn-main">
+                  <div class="btn-h">5% Off</div>
+                  <img class="b-a-img" src="images/b-arrow.svg" alt="" />
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- right section -->
+
+          <div class="right">
+            <div class="card">
+              <div class="img-head">
+                <img class="teeth-img" src="images/teeth.svg" alt="" />
+                <div class="headings">
+                  <div class="head1">STEP-01</div>
+                  <div class="head2">Quick Appointment</div>
+                </div>
+              </div>
+              <div class="right-des">
+                Book your consultation quickly, easily, and conveniently through
+                our website.
+              </div>
+            </div>
+            <!-- 2 -->
+            <div class="card">
+              <div class="img-head">
+                <img class="teeth-img" src="images/teeth.svg" alt="" />
+                <div class="headings">
+                  <div class="head1">STEP-01</div>
+                  <div class="head2">Quick Appointment</div>
+                </div>
+              </div>
+              <div class="right-des">
+                Book your consultation quickly, easily, and conveniently through
+                our website.
+              </div>
+            </div>
+            <!-- 3 -->
+            <div class="card">
+              <div class="img-head">
+                <img class="teeth-img" src="images/teeth.svg" alt="" />
+                <div class="headings">
+                  <div class="head1">STEP-01</div>
+                  <div class="head2">Quick Appointment</div>
+                </div>
+              </div>
+              <div class="right-des">
+                Book your consultation quickly, easily, and conveniently through
+                our website.
+              </div>
+            </div>
+            <!-- 4 -->
+            <div class="card">
+              <div class="img-head">
+                <img class="teeth-img" src="images/teeth.svg" alt="" />
+                <div class="headings">
+                  <div class="head1">STEP-01</div>
+                  <div class="head2">Quick Appointment</div>
+                </div>
+              </div>
+              <div class="right-des">
+                Book your consultation quickly, easily, and conveniently through
+                our website.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- patient-reviews-new -->
+    <section class="patient-reviews-new">
+        <div class="page-width">
+            <div class="reviews-container">
+                <!-- <h2 class="section-heading"></h2> -->
+                <div class="main-heading">Real Stories, <span class="heading-color">Real Smiles</span></div>
+                <div class="section-description">We are proud to share the experiences of our patients who have trusted
+                    Roots Dental Implants to restore their smiles.</div>
+                <div class="button-position-third">
+                    <div class="swipper-arrow-third">
+                        <div class="swiper-button-prev prev-btnn-third"></div>
+                        <div class="swiper-button-next next-btnn-third"></div>
+                    </div>
+                    <div class="reviews-slider">
+                        <div class="swiper happyPatientSwiper">
+                            <div class="swiper-wrapper">
+                                <div class="swiper-slide">
+                                    <div class="patient-card">
+                                        <div class="overlay">
+                                            <img class="main-img" src="images/Claire- Implant -over.webp"
+                                                alt="Patient 1" />
+                                            <button class="play-button video-play-button">
+                                                <img class="arrow-btn" src="images/Vector (30).svg" alt="Play Video" />
+                                            </button>
+                                        </div>
+                                        <video class="patient-video" controls>
+                                            <source src="images/Anne_ Dental Implants.mp4" type="video/mp4" />
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                    <p class="pateint-desc">Getting my dental implants at The Dentalist was the best
+                                        choice!</p>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="patient-card">
+                                        <div class="overlay">
+                                            <img class="main-img" src="images/Claire- Implant -over.webp"
+                                                alt="Patient 1" />
+                                            <button class="play-button video-play-button">
+                                                <img class="arrow-btn" src="images/Vector (30).svg" alt="Play Video" />
+                                            </button>
+                                        </div>
+                                        <video class="patient-video" controls>
+                                            <source src="images/Anne_ Dental Implants.mp4" type="video/mp4" />
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                    <p class="pateint-desc">Getting my dental implants at The Dentalist was the best
+                                        choice!</p>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="patient-card">
+                                        <div class="overlay">
+                                            <img class="main-img" src="images/Claire- Implant -over.webp"
+                                                alt="Patient 1" />
+                                            <button class="play-button video-play-button">
+                                                <img class="arrow-btn" src="images/Vector (30).svg" alt="Play Video" />
+                                            </button>
+                                        </div>
+                                        <video class="patient-video" controls>
+                                            <source src="images/Anne_ Dental Implants.mp4" type="video/mp4" />
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                    <p class="pateint-desc">Getting my dental implants at The Dentalist was the best
+                                        choice!</p>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="patient-card">
+                                        <div class="overlay">
+                                            <img class="main-img" src="images/Claire- Implant -over.webp"
+                                                alt="Patient 1" />
+                                            <button class="play-button video-play-button">
+                                                <img class="arrow-btn" src="images/Vector (30).svg" alt="Play Video" />
+                                            </button>
+                                        </div>
+                                        <video class="patient-video" controls>
+                                            <source src="images/Anne_ Dental Implants.mp4" type="video/mp4" />
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                    <p class="pateint-desc">Getting my dental implants at The Dentalist was the best
+                                        choice!</p>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="patient-card">
+                                        <div class="overlay">
+                                            <img class="main-img" src="images/Claire- Implant -over.webp"
+                                                alt="Patient 1" />
+                                            <button class="play-button video-play-button">
+                                                <img class="arrow-btn" src="images/Vector (30).svg" alt="Play Video" />
+                                            </button>
+                                        </div>
+                                        <video class="patient-video" controls>
+                                            <source src="images/Anne_ Dental Implants.mp4" type="video/mp4" />
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                    <p class="pateint-desc">Getting my dental implants at The Dentalist was the best
+                                        choice!</p>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="patient-card">
+                                        <div class="overlay">
+                                            <img class="main-img" src="images/Claire- Implant -over.webp"
+                                                alt="Patient 1" />
+                                            <button class="play-button video-play-button">
+                                                <img class="arrow-btn" src="images/Vector (30).svg" alt="Play Video" />
+                                            </button>
+                                        </div>
+                                        <video class="patient-video" controls>
+                                            <source src="images/Anne_ Dental Implants.mp4" type="video/mp4" />
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                    <p class="pateint-desc">Getting my dental implants at The Dentalist was the best
+                                        choice!</p>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="patient-card">
+                                        <div class="overlay">
+                                            <img class="main-img" src="images/Claire- Implant -over.webp"
+                                                alt="Patient 1" />
+                                            <button class="play-button video-play-button">
+                                                <img class="arrow-btn" src="images/Vector (30).svg" alt="Play Video" />
+                                            </button>
+                                        </div>
+                                        <video class="patient-video" controls>
+                                            <source src="images/Anne_ Dental Implants.mp4" type="video/mp4" />
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                    <p class="pateint-desc">Getting my dental implants at The Dentalist was the best
+                                        choice!</p>
+                                </div>
+                                <div class="swiper-slide">
+                                    <div class="patient-card">
+                                        <div class="overlay">
+                                            <img class="main-img" src="images/Claire- Implant -over.webp"
+                                                alt="Patient 1" />
+                                            <button class="play-button video-play-button">
+                                                <img class="arrow-btn" src="images/Vector (30).svg" alt="Play Video" />
+                                            </button>
+                                        </div>
+                                        <video class="patient-video" controls>
+                                            <source src="images/Anne_ Dental Implants.mp4" type="video/mp4" />
+                                            Your browser does not support the video tag.
+                                        </video>
+                                    </div>
+                                    <p class="pateint-desc">Getting my dental implants at The Dentalist was the best
+                                        choice!</p>
+                                </div>
+                            </div>
+                            <div class="swiper-pagination"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="button-container">
+                    <a href="" class="button red">Book now</a>
+                </div>
+    </section>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper/swiper-bundle.min.css" />
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            // Debounce function to limit how often resize events are handled
+            function debounce(func, wait) {
+                let timeout;
+                return function (...args) {
+                    clearTimeout(timeout);
+                    timeout = setTimeout(() => func.apply(this, args), wait);
+                };
+            }
+
+            function getAutoplayConfig() {
+                return window.innerWidth >= 768
+                    ? {
+                        delay: 2500,
+                        disableOnInteraction: false,
+                    }
+                    : false;
+            }
+
+            var swiper = new Swiper(".happyPatientSwiper", {
+                slidesPerView: 4.5,
+                spaceBetween: 16,
+                loop: true,
+                centeredSlides: true,
+                autoplay: getAutoplayConfig(),
+                speed: 1000,
+                navigation: {
+                    nextEl: ".next-btnn-third",
+                    prevEl: ".prev-btnn-third",
+                },
+                pagination: {
+                    el: ".swiper-pagination",
+                    clickable: true,
+                },
+                breakpoints: {
+                    0: {
+                        slidesPerView: 1.5,
+                        spaceBetween: 15,
+                        centeredSlides: false,
+                    },
+                    768: {
+                        slidesPerView: 2,
+                        spaceBetween: 20,
+                    },
+                    1024: {
+                        slidesPerView: 4.5,
+                        spaceBetween: 15,
+                    },
+                },
+            });
+
+            // Resize event handler with debounce
+            window.addEventListener("resize", debounce(function () {
+                const autoplayConfig = getAutoplayConfig();
+                if (autoplayConfig) {
+                    swiper.params.autoplay = autoplayConfig;
+                    if (!swiper.el.matches(":hover")) {
+                        swiper.autoplay.start();
+                    }
+                } else {
+                    swiper.autoplay.stop();
+                    swiper.params.autoplay = false;
+                }
+                // Update Swiper layout to apply breakpoint changes
+                swiper.update();
+            }, 200));
+
+            const swiperElement = document.querySelector(".happyPatientSwiper");
+            swiperElement.addEventListener("mouseover", function () {
+                if (window.innerWidth >= 768) {
+                    swiper.autoplay.stop();
+                }
+            });
+
+            swiperElement.addEventListener("mouseleave", function () {
+                if (window.innerWidth >= 768) {
+                    swiper.autoplay.start();
+                }
+            });
+        });
+    </script>
+
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const videos = document.querySelectorAll(".patient-video");
+            const overlays = document.querySelectorAll(".overlay");
+            const playButtons = document.querySelectorAll(".play-button");
+
+            let currentPlayingVideo = null;
+
+            playButtons.forEach((playButton, index) => {
+                playButton.addEventListener("click", function () {
+                    console.log("Play button clicked for video index:", index);
+                    if (currentPlayingVideo && currentPlayingVideo !== videos[index]) {
+                        console.log("Stopping previous video");
+                        currentPlayingVideo.pause();
+                        currentPlayingVideo.currentTime = 0;
+                        currentPlayingVideo.parentElement.querySelector(".overlay").style.display = "flex";
+                    }
+                    if (!videos[index]) {
+                        console.error("Video element not found for index:", index);
+                        return;
+                    }
+                    overlays[index].style.display = "none";
+                    videos[index].muted = false;
+                    videos[index].focus();
+                    setTimeout(() => {
+                        videos[index].play()
+                            .then(() => console.log("Video is playing"))
+                            .catch((error) => console.warn("Playback error:", error));
+                    }, 100);
+                    currentPlayingVideo = videos[index];
+                });
+            });
+        });
+    </script>
+
+ <!-- dentalist section mission -->
+
+    <section class="mission">
+      <div class="page-width">
+        <div class="main">
+          <div class="left">
+            <div class="title">Our Mission</div>
+            <div class="heading">
+              Redefining What a Dental Visit
+              <span class="h-span">Feels Like</span>
+            </div>
+            <div class="des">
+              We’re on a mission to make dental care feel good. Our stress-free,
+              judgement-free space is designed around you—your comfort, your
+              senses, your smile. From personalised touches to a friendly team
+              that truly cares, we’re here to change how you experience the
+              dentist—before, during, and after your visit.
+            </div>
+            <div class="left-b"><a class="btn" href="">Book now</a></div>
+          </div>
+          <div class="right">
+            <div class="right-img">
+              <img class="r-img" src="images/face.svg" alt="" />
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  <!-- dentalist section form -->
+
+    <section class="form">
+      <div class="page-width">
+        <div class="top-sec">
+          <div class="t-left">
+            <div class="title">BOOK YOUR APPOINTMENT</div>
+            <div class="heading">
+              Book your dental visit with
+              <span class="h-span">The Dentalist</span>
+            </div>
+          </div>
+          <div class="t-right">
+            <div class="r-des">
+              At The Dentalist, we make great dental care simple, comfortable,
+              and accessible. Our easy online booking lets you schedule in
+              minutes. Pick a time, share a few details, and we’ll handle the
+              rest. From checkups to cosmetic treatments, your confident smile
+              starts here—with expert care you can trust.
+            </div>
+          </div>
+        </div>
+        <!-- bottom start -->
+        <div class="bottom-sec">
+          <div class="b-left">
+            <div class="l-top">
+              <div class="l-top-title">Working Hours</div>
+              <div class="l-top-des-main">
+                <div class="l-top-des">
+                  <div class="day-name">Monday To Friday</div>
+                  <div class="time">9 am–7 pm</div>
+                </div>
+                <div class="l-top-des">
+                  <div class="day-name">Saturday</div>
+                  <div class="time">10 am–3 pm</div>
+                </div>
+                <div class="l-top-des">
+                  <div class="day-name">Sunday</div>
+                  <div class="time">closed</div>
+                </div>
+              </div>
+            </div>
+            <div class="l-bottom">
+              <div class="img-main">
+                <img class="img-phone" src="images/phone.svg" alt="" />
+              </div>
+              <div class="l-bottom-heading">
+                <div class="head1">We always take care of your smile</div>
+                <div class="head2">Call us at</div>
+                <div class="head1">01509 380054 | 07539394471</div>
+              </div>
+            </div>
+          </div>
+          <div class="b-right">
+            <div class="container">
+              <div class="b-right-top">
+                <div class="instruction">
+                  Fill out the form below to request your dental appointment.
+                  We'll confirm your time and send you a reminder.
+                </div>
+              </div>
+              <div class="b-right-bottom">
+                <div class="from-group-main">
+                  <div class="form-group">
+                    <!-- <label>Enter Your Name</label> -->
+                    <input
+                      class="p-text"
+                      type="text"
+                      placeholder="Enter Your Name"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <!-- <label>Enter Your Email</label> -->
+                    <input
+                      class="p-text"
+                      type="email"
+                      id="email"
+                      placeholder="Enter Your Email"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <!-- <label>Enter Your Phone Number</label> -->
+                    <input
+                      class="p-text"
+                      type="password"
+                      id="password
+                      placeholder="Enter Your Phone Number"
+                    />
+                  </div>
+                  <div class="form-group">
+                    <!-- <label>mm/dd/yyyy</label> -->
+                    <input
+                      class="p-text"
+                      type="text"
+                      placeholder="mm/dd/yyyy"
+                    />
+                  </div>
+                </div>
+                <div class="check-heading">Reason For Visit</div>
+
+                <div class="reason">
+  <div class="icon-main">
+    <input class="icon" type="radio" name="reason" checked />
+    <span class="r-span">Routine Checkup</span>
+  </div>
+  <div class="icon-main">
+    <input class="icon" type="radio" name="reason" />
+    <span class="r-span">New Patient Visit</span>
+  </div>
+  <div class="icon-main">
+    <input class="icon" type="radio" name="reason" />
+    <span class="r-span">Specific Concern</span>
+  </div>
+</div>
+<div class="main-btn">
+    <a type="submit" id="formSubmit" class="btn">BOOK APPOINTMENT</a>
+</div>
+                
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- footer-dentalist -->
+    <footer class="footer-dentalist">
+        <div class="page-width">
+            <div class="main-wrapper-with-btns">
+                <div class="main-wrapper-footer-dentalist">
+                    <div class="logo-with-opening-hour">
+                        <div class="footer-dentalist-logo">
+                            <img class="svg-dentalist-footer" src="images/Mask group (12).svg" alt="">
+                        </div>
+                        <div class="opening-hour">
+                            <div class="text-opening">Opening Hours</div>
+                            <div class="main-text-hour">
+                                <div class="text-hour">Monday–9am–7pm</div>
+                                <div class="text-hour">Saturday: 10 am–3 pm</div>
+                                <div class="text-hour">Sunday: Closed</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer-menu-with-social">
+                        <div class="menu-treatments">
+                            <div class="text-menu-title">Treatments</div>
+                            <div class="main-text-anchor">
+                                <a class="menu-anchor" href="">General Dentistry</a>
+                                <a class="menu-anchor" href="">Invisalign</a>
+                                <a class="menu-anchor" href="">Teeth Whitening</a>
+                                <a class="menu-anchor" href="">Veneers</a>
+                                <a class="menu-anchor" href="">Composite Bonding</a>
+                                <a class="menu-anchor" href="">Smile Packages</a>
+                                <a class="menu-anchor" href="">Dental Implants</a>
+                            </div>
+                        </div>
+                        <div class="menu-treatments">
+                            <div class="text-menu-title">Help</div>
+                            <div class="main-text-anchor">
+                                <a class="menu-anchor" href="">FAQs</a>
+                                <a class="menu-anchor" href="">Contact</a>
+                                <a class="menu-anchor" href="">Health & Safety</a>
+                                <a class="menu-anchor" href="">Data Protection</a>
+                                <a class="menu-anchor" href="">Complaints</a>
+                                <a class="menu-anchor" href="">T&Cs</a>
+                            </div>
+                        </div>
+                        <div class="main-menu-tratment">
+                            <div class="menu-treatments">
+                                <div class="text-menu-title">Browse</div>
+                                <div class="main-text-anchor">
+                                    <a class="menu-anchor" href="">Treatments</a>
+                                    <a class="menu-anchor" href="">Invisalign</a>
+                                    <a class="menu-anchor" href="">Composite Bonding</a>
+                                </div>
+                            </div>
+                            <div class="menu-treatments">
+                                <div class="text-menu-title">Explore</div>
+                                <div class="main-text-anchor">
+                                    <a class="menu-anchor" href="">The Clinic</a>
+                                    <a class="menu-anchor" href="">The Dentalist Family</a>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="menu-treatments">
+                            <div class="text-menu-title">Follow us for feel-good content</div>
+                            <div class="main-social-icon">
+                                <img class="svg-scoial" src="images/Item → Link.svg" alt="">
+                                <img class="svg-scoial" src="images/Item → Link (1).svg" alt="">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="main-button-footer">
+                    <a class="btn-book-footer" href="">Book online</a>
+                    <a class="btn-book-footer" href="">CALL US NOW</a>
+                    <a class="btn-book-footer" href="">EMAIL US NOW</a>
+                </div>
+                <div class="address-footer"> <span class="address-bold">Address:</span> Unit C, Grange Retail Park,
+                    Loughborough, Leicestershire LE11 2FF
+                </div>
+            </div>
+        </div>
+    </footer>
+</body>
+
+</html>
